@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hướng dẫn sử dụng — Protected Product Access</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #f4f7fb;
+			--surface: #ffffff;
+			--text: #0f172a;
+			--muted: #64748b;
+			--line: #e2e8f0;
+			--blue: #2563eb;
+			--blue-dark: #1d4ed8;
+			--blue-soft: #eff6ff;
+			--green: #059669;
+			--shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+			--radius: 18px;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			background:
+				radial-gradient(1200px 500px at 10% -10%, #dbeafe 0%, transparent 55%),
+				radial-gradient(900px 400px at 100% 0%, #e0f2fe 0%, transparent 45%),
+				var(--bg);
+			color: var(--text);
+			font-size: 16px;
+			line-height: 1.7;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.page {
+			max-width: 880px;
+			margin: 0 auto;
+			padding: 40px 20px 72px;
+		}
+
+		.hero {
+			position: relative;
+			overflow: hidden;
+			background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #1e3a5f 100%);
+			color: #fff;
+			border-radius: 24px;
+			padding: 36px 36px 32px;
+			margin-bottom: 28px;
+			box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+		}
+
+		.hero::after {
+			content: "";
+			position: absolute;
+			right: -80px;
+			top: -60px;
+			width: 260px;
+			height: 260px;
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(96, 165, 250, 0.35), transparent 70%);
+			pointer-events: none;
+		}
+
+		.badge {
+			display: inline-block;
+			margin-bottom: 14px;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.14);
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: #bfdbfe;
+		}
+
+		.hero h1 {
+			position: relative;
+			z-index: 1;
+			margin: 0 0 12px;
+			font-size: 34px;
+			line-height: 1.2;
+			font-weight: 800;
+			letter-spacing: -0.03em;
+		}
+
+		.hero p {
+			position: relative;
+			z-index: 1;
+			margin: 0 0 22px;
+			max-width: 560px;
+			color: #cbd5e1;
+			font-size: 15.5px;
+		}
+
+		.hero-actions {
+			position: relative;
+			z-index: 1;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 18px;
+			border-radius: 12px;
+			font-size: 14px;
+			font-weight: 700;
+			text-decoration: none;
+			transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.btn-primary {
+			background: #fff;
+			color: #0f172a !important;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		.btn-primary:hover {
+			transform: translateY(-1px);
+			background: #f8fafc;
+		}
+
+		.btn-ghost {
+			background: rgba(255, 255, 255, 0.08);
+			color: #fff !important;
+			border: 1px solid rgba(255, 255, 255, 0.16);
+		}
+
+		.btn-ghost:hover {
+			background: rgba(255, 255, 255, 0.14);
+		}
+
+		.toc {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 12px;
+			margin-bottom: 28px;
+		}
+
+		.toc a {
+			display: block;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 14px 16px;
+			text-decoration: none;
+			color: var(--text);
+			box-shadow: var(--shadow);
+			transition: border-color 0.15s ease, transform 0.15s ease;
+		}
+
+		.toc a:hover {
+			border-color: #93c5fd;
+			transform: translateY(-2px);
+		}
+
+		.toc span {
+			display: block;
+			font-size: 12px;
+			font-weight: 700;
+			color: var(--blue);
+			margin-bottom: 4px;
+		}
+
+		.toc strong {
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		.card {
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: var(--radius);
+			padding: 28px;
+			margin-bottom: 18px;
+			box-shadow: var(--shadow);
+		}
+
+		.card h2 {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			margin: 0 0 16px;
+			font-size: 22px;
+			font-weight: 800;
+			letter-spacing: -0.02em;
+		}
+
+		.step {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 32px;
+			height: 32px;
+			border-radius: 10px;
+			background: var(--blue-soft);
+			color: var(--blue);
+			font-size: 13px;
+			font-weight: 800;
+			flex-shrink: 0;
+		}
+
+		h3 {
+			margin: 26px 0 10px;
+			font-size: 16px;
+			font-weight: 700;
+			color: #1e293b;
+		}
+
+		p { margin: 0 0 12px; }
+
+		.muted { color: var(--muted); }
+
+		ul, ol {
+			margin: 0 0 12px;
+			padding-left: 1.25rem;
+		}
+
+		li { margin: 7px 0; }
+
+		a { color: var(--blue); }
+
+		code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.88em;
+			background: #f1f5f9;
+			color: #0f172a;
+			padding: 0.15em 0.45em;
+			border-radius: 6px;
+			border: 1px solid #e2e8f0;
+		}
+
+		.callout {
+			display: flex;
+			gap: 12px;
+			margin-top: 14px;
+			padding: 14px 16px;
+			border-radius: 14px;
+			background: #f8fafc;
+			border: 1px solid var(--line);
+			color: #475569;
+			font-size: 14px;
+		}
+
+		.callout::before {
+			content: "i";
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 22px;
+			height: 22px;
+			border-radius: 50%;
+			background: #e2e8f0;
+			color: #334155;
+			font-size: 12px;
+			font-weight: 800;
+			flex-shrink: 0;
+			margin-top: 1px;
+		}
+
+		.tip {
+			margin: 20px 0 10px;
+			padding: 12px 14px;
+			border-radius: 12px;
+			background: var(--blue-soft);
+			border: 1px solid #bfdbfe;
+			color: #1e40af;
+			font-size: 14px;
+			font-weight: 700;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: separate;
+			border-spacing: 0;
+			margin: 14px 0 4px;
+			font-size: 14px;
+			overflow: hidden;
+			border: 1px solid var(--line);
+			border-radius: 14px;
+		}
+
+		th, td {
+			padding: 12px 14px;
+			text-align: left;
+			vertical-align: top;
+			border-bottom: 1px solid var(--line);
+		}
+
+		tr:last-child td { border-bottom: 0; }
+
+		th {
+			background: #f8fafc;
+			font-weight: 700;
+			color: #334155;
+		}
+
+		td:last-child { color: #475569; }
+
+		.features {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 12px;
+			margin-top: 8px;
+		}
+
+		.feature {
+			padding: 16px;
+			border-radius: 14px;
+			background: #f8fafc;
+			border: 1px solid var(--line);
+		}
+
+		.feature h3 {
+			margin: 0 0 8px;
+			font-size: 15px;
+		}
+
+		.feature p,
+		.feature ul {
+			margin: 0;
+			font-size: 14px;
+			color: #475569;
+		}
+
+		.feature ul { padding-left: 1.1rem; }
+
+		.footer {
+			margin-top: 28px;
+			padding: 22px 24px;
+			border-radius: var(--radius);
+			background: var(--surface);
+			border: 1px solid var(--line);
+			box-shadow: var(--shadow);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.footer p {
+			margin: 0;
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		.footer a.btn {
+			background: var(--blue);
+			color: #fff !important;
+		}
+
+		.footer a.btn:hover {
+			background: var(--blue-dark);
+		}
+
+		@media (max-width: 800px) {
+			.toc { grid-template-columns: 1fr 1fr; }
+			.features { grid-template-columns: 1fr; }
+			.hero { padding: 28px 22px; }
+			.hero h1 { font-size: 26px; }
+			.card { padding: 22px 18px; }
+		}
+
+		@media (max-width: 560px) {
+			.toc { grid-template-columns: 1fr; }
+			.page { padding: 24px 14px 56px; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header class="hero">
+			<div class="badge">WooCommerce Plugin</div>
+			<h1>Hướng dẫn sử dụng<br>Protected Product Access</h1>
+			<p>Bảo vệ trang chi tiết sản phẩm theo nguồn/param, ẩn khỏi danh sách công khai, và tùy chọn chặn cả website theo quốc gia.</p>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href="https://woo.dutabi.com/downloads/protected-product-access.zip">Tải plugin (ZIP)</a>
+				<a class="btn btn-ghost" href="#cai-dat">Xem hướng dẫn cài đặt</a>
+			</div>
+		</header>
+
+		<nav class="toc" aria-label="Mục lục nhanh">
+			<a href="#yeu-cau"><span>01</span><strong>Yêu cầu</strong></a>
+			<a href="#cai-dat"><span>02</span><strong>Cài đặt</strong></a>
+			<a href="#chuc-nang"><span>03</span><strong>Chức năng</strong></a>
+			<a href="#cau-hinh"><span>04</span><strong>Cấu hình</strong></a>
+			<a href="#hoat-dong"><span>05</span><strong>Hoạt động</strong></a>
+			<a href="#goi-y"><span>06</span><strong>Gợi ý nhanh</strong></a>
+		</nav>
+
+		<section class="card" id="yeu-cau">
+			<h2><span class="step">1</span> Yêu cầu</h2>
+			<ul>
+				<li>WordPress 6.0 trở lên</li>
+				<li>PHP 8.1 trở lên</li>
+				<li>WooCommerce 8.0 trở lên (bắt buộc)</li>
+			</ul>
+		</section>
+
+		<section class="card" id="cai-dat">
+			<h2><span class="step">2</span> Cài đặt</h2>
+			<ol>
+				<li>Tải file: <a href="https://woo.dutabi.com/downloads/protected-product-access.zip">protected-product-access.zip</a></li>
+				<li>Vào <strong>Plugins → Add New → Upload Plugin</strong>, chọn file zip vừa tải.</li>
+				<li>Bấm <strong>Install Now</strong> rồi <strong>Activate</strong>.</li>
+				<li>Đảm bảo WooCommerce đã được kích hoạt.</li>
+				<li>Vào <strong>WooCommerce → Product Access</strong> để cấu hình.</li>
+			</ol>
+			<div class="callout">
+				<div>Hoặc giải nén và copy thư mục <code>protected-product-access</code> vào <code>wp-content/plugins/</code>, rồi kích hoạt trong Plugins.</div>
+			</div>
+		</section>
+
+		<section class="card" id="chuc-nang">
+			<h2><span class="step">3</span> Chức năng chính</h2>
+			<div class="features">
+				<div class="feature">
+					<h3>Bảo vệ sản phẩm</h3>
+					<ul>
+						<li><strong>Ẩn</strong> khỏi shop, danh mục, tìm kiếm, related, sitemap</li>
+						<li><strong>Không mở</strong> trang chi tiết nếu vào trực tiếp / copy link</li>
+						<li><strong>Chỉ mở</strong> khi thỏa nguồn và/hoặc param đã cấu hình</li>
+					</ul>
+				</div>
+				<div class="feature">
+					<h3>Chặn quốc gia</h3>
+					<ul>
+						<li>Bật rồi chọn một hoặc nhiều quốc gia</li>
+						<li>Khách từ quốc gia đó → frontend <strong>403</strong></li>
+						<li><code>/wp-admin</code> và <code>wp-login</code> không bị chặn</li>
+						<li>Dùng WooCommerce Geolocation</li>
+					</ul>
+				</div>
+			</div>
+			<p class="muted" style="margin-top:16px">Sau khi vào được sản phẩm bảo vệ, plugin lưu cookie (HttpOnly) để khách xem lại trong phiên (hoặc theo số ngày nếu bật “Cho phép xem lại”).</p>
+		</section>
+
+		<section class="card" id="cau-hinh">
+			<h2><span class="step">4</span> Cấu hình chi tiết</h2>
+			<p>Vào <strong>WooCommerce → Product Access</strong>.</p>
+
+			<h3>Danh mục bảo vệ</h3>
+			<p>Chọn các danh mục sản phẩm cần bảo vệ. Có thể tìm và chọn nhiều danh mục.</p>
+			<p class="muted">Sản phẩm trong danh mục này bị ẩn khỏi danh sách công khai và chỉ xem chi tiết khi thỏa điều kiện nguồn/param.</p>
+
+			<h3>Nguồn (domain)</h3>
+			<p>Nhập domain khách được phép đến từ đó, ví dụ:</p>
+			<ul>
+				<li><code>facebook.com</code></li>
+				<li><code>instagram.com</code></li>
+				<li><code>google.com</code></li>
+				<li><code>l.facebook.com</code></li>
+			</ul>
+			<p>Có thể bấm chip mẫu để thêm nhanh, hoặc nhập tay. Không cần dán URL đầy đủ.</p>
+			<p class="muted">Plugin khớp đúng domain hoặc subdomain (ví dụ <code>facebook.com</code> khớp <code>www.facebook.com</code>, <code>l.facebook.com</code>).</p>
+
+			<h3>Param URL</h3>
+			<p>Tùy chọn. Để trống nếu chỉ cần đúng nguồn.</p>
+			<p>Ví dụ tên param: <code>fbid</code>, <code>fbclid</code>, <code>gclid</code>.</p>
+			<p>Nếu có từ 2 param trở lên, chọn:</p>
+			<ul>
+				<li><strong>Hoặc</strong> — chỉ cần một param có giá trị</li>
+				<li><strong>Và</strong> — phải đủ tất cả param</li>
+			</ul>
+
+			<h3>Cho phép xem lại</h3>
+			<ul>
+				<li><strong>Tắt:</strong> sau khi vào được, chỉ giữ quyền trong phiên trình duyệt (đóng browser là mất)</li>
+				<li><strong>Bật:</strong> nhập số ngày (1–365); trong khoảng đó mở lại cùng sản phẩm không cần nguồn/param</li>
+			</ul>
+
+			<h3>Chặn quốc gia</h3>
+			<ol>
+				<li>Bật công tắc <strong>Chặn quốc gia</strong></li>
+				<li>Tìm và tick các quốc gia cần chặn (chọn nhiều được)</li>
+				<li>Lưu thay đổi</li>
+			</ol>
+			<p class="muted">Khách từ quốc gia đã chọn không vào được website; quản trị viên vẫn vào <code>/wp-admin</code> bình thường.</p>
+
+			<h3>Override từng sản phẩm</h3>
+			<p>Trong trang sửa sản phẩm, metabox <strong>Product Access</strong>:</p>
+			<table>
+				<thead>
+					<tr>
+						<th>Tùy chọn</th>
+						<th>Ý nghĩa</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Theo danh mục</td>
+						<td>Theo cấu hình danh mục bảo vệ</td>
+					</tr>
+					<tr>
+						<td>Bắt buộc bảo vệ</td>
+						<td>Luôn bảo vệ, dù không thuộc danh mục</td>
+					</tr>
+					<tr>
+						<td>Luôn công khai</td>
+						<td>Không bảo vệ, dù thuộc danh mục</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="card" id="hoat-dong">
+			<h2><span class="step">5</span> Cách hoạt động</h2>
+			<table>
+				<thead>
+					<tr>
+						<th>Tình huống</th>
+						<th>Kết quả</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Sản phẩm không bảo vệ</td>
+						<td>Xem bình thường</td>
+					</tr>
+					<tr>
+						<td>Sản phẩm bảo vệ, vào từ Facebook (đúng nguồn)</td>
+						<td>Xem được + set cookie</td>
+					</tr>
+					<tr>
+						<td>Sản phẩm bảo vệ, mở link trực tiếp</td>
+						<td>404</td>
+					</tr>
+					<tr>
+						<td>Đã xem được, F5 cùng phiên</td>
+						<td>Vẫn xem được (cookie)</td>
+					</tr>
+					<tr>
+						<td>Quốc gia bị chặn</td>
+						<td>Toàn site frontend 403</td>
+					</tr>
+					<tr>
+						<td>Admin / Shop Manager</td>
+						<td>Luôn xem được</td>
+					</tr>
+					<tr>
+						<td>Đã mua sản phẩm (đăng nhập)</td>
+						<td>Xem được trang sản phẩm đã mua</td>
+					</tr>
+					<tr>
+						<td>Giỏ / thanh toán sau khi đã add</td>
+						<td>Vẫn hoạt động bình thường</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="card" id="goi-y">
+			<h2><span class="step">6</span> Gợi ý cấu hình nhanh</h2>
+
+			<div class="tip">Chỉ chặn mở link trực tiếp (ads Facebook)</div>
+			<ol>
+				<li>Chọn danh mục bảo vệ</li>
+				<li>Thêm nguồn: <code>facebook.com</code>, <code>l.facebook.com</code>, <code>lm.facebook.com</code>, <code>m.facebook.com</code>, <code>instagram.com</code></li>
+				<li>Để trống Param</li>
+				<li>Lưu</li>
+			</ol>
+
+			<div class="tip">Yêu cầu cả nguồn + param</div>
+			<ol>
+				<li>Thêm nguồn như trên</li>
+				<li>Thêm param <code>fbid</code> (hoặc <code>fbclid</code>)</li>
+				<li>Lưu</li>
+			</ol>
+
+			<div class="tip">Chặn khách một số quốc gia</div>
+			<ol>
+				<li>Bật Chặn quốc gia</li>
+				<li>Chọn các quốc gia cần chặn</li>
+				<li>Lưu</li>
+			</ol>
+		</section>
+
+		<section class="card">
+			<h2><span class="step">7</span> Lưu ý</h2>
+			<ul>
+				<li>Cần có <strong>Referer</strong> từ trình duyệt. Một số trình duyệt / in-app browser có thể làm mất Referer → khách hợp lệ đôi khi bị 404; nên thêm đủ subdomain Facebook/Instagram.</li>
+				<li>Referer và param có thể bị giả bằng công cụ kỹ thuật. Plugin phù hợp chặn người dùng thường (PayPal, copy link), không thay firewall chuyên sâu.</li>
+				<li>Nếu site dùng cache trang (Cloudflare, LiteSpeed, WP Rocket) khi bật chặn quốc gia, nên cấu hình vary cache theo quốc gia.</li>
+				<li>Feed catalog (Facebook/Google Merchant) nếu đang export danh mục bảo vệ: cân nhắc tách feed riêng.</li>
+			</ul>
+		</section>
+
+		<footer class="footer">
+			<p>Tải lại bản mới nhất của plugin khi cần cập nhật.</p>
+			<a class="btn" href="https://woo.dutabi.com/downloads/protected-product-access.zip">Tải lại ZIP</a>
+		</footer>
+	</div>
+</body>
+</html>
