@@ -30,7 +30,7 @@ Plugin WooCommerce: bảo vệ trang chi tiết sản phẩm theo nguồn (Refer
 
 ### Cách 1 — Upload ZIP (khuyến nghị)
 
-1. Tải [protected-product-access.zip](https://woo.dutabi.com/downloads/protected-product-access.zip)
+1. Tải [protected-product-access.zip](https://github.com/dutabi/protected-product-access/archive/refs/heads/main.zip)
 2. Vào **Plugins → Add New → Upload Plugin**, chọn file zip
 3. Bấm **Install Now** rồi **Activate**
 4. Đảm bảo WooCommerce đã được kích hoạt
