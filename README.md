@@ -2,7 +2,7 @@
 
 Plugin WooCommerce: bảo vệ trang chi tiết sản phẩm theo nguồn (Referer) và/hoặc param URL, ẩn khỏi danh sách công khai, và tùy chọn chặn cả website theo quốc gia.
 
-**[Tải plugin (ZIP)](https://woo.dutabi.com/downloads/protected-product-access.zip)**
+**[Tải plugin (ZIP)](https://github.com/dutabi/protected-product-access/archive/refs/heads/main.zip)**
 
 ---
 
@@ -171,4 +171,4 @@ Trong trang sửa sản phẩm, metabox **Product Access**:
 
 ---
 
-[Tải lại bản mới nhất (ZIP)](https://woo.dutabi.com/downloads/protected-product-access.zip)
+[Tải lại bản mới nhất (ZIP)](https://github.com/dutabi/protected-product-access/archive/refs/heads/main.zip)
